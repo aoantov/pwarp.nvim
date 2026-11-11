@@ -101,6 +101,9 @@ local function restore_project(project)
 
   if entry.current and vim.uv.fs_stat(entry.current) ~= nil then
     vim.cmd.edit(vim.fn.fnameescape(entry.current))
+    if vim.bo.filetype == "" then
+      vim.cmd("filetype detect")
+    end
   end
 end
 
@@ -122,7 +125,7 @@ local function setup_autocmds()
     desc = "Save the current project on exit",
   })
 
-  vim.api.nvim_create_autocmd("UIEnter", {
+  vim.api.nvim_create_autocmd("VimEnter", {
     group = group,
     callback = function()
       restore_current_project()
