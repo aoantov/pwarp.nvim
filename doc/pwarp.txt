@@ -50,6 +50,9 @@ pwarp.nvim can be configured by passing a table to the setup() function:
 lua
 require("pwarp").setup({
     config = "/path/to/config/file" -- path to JSON config file (overrides all properties configured through opts)
+    buffers = {
+      persist = false -- true by default
+    }
     projects = { -- projects to switch between
       {
         name = "project",
