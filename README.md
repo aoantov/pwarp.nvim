@@ -15,6 +15,9 @@ return {
   -- enabled = false
   opts = {
     config = "/path/to/config/file" -- path to JSON config file (overrides all properties configured through opts)
+    buffers = {
+      persist = false -- true by default
+    }
     projects = { -- projects to switch between
       {
         name = "project",
@@ -24,6 +27,10 @@ return {
   }
 }
 ```
+
+## Buffers
+
+Open file buffers are remembered per project (saved when warping away or quitting Neovim, stored in `stdpath('data')/pwarp_buffers.json`) and restored when you warp back.
 
 ## Dependencies
 
@@ -48,3 +55,4 @@ require("pwarp").go_to("project_name") -- go to specific project
 
 - `Warp` - list all configured projects and select one to go to
 - `WarpTo` - go to specific project by name
+- `WarpBuffReset` - reset buffer store
